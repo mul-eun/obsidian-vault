@@ -4,11 +4,26 @@ tags:
   - tolerations
 aliases:
 Documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+Lab: https://app.kodekloud.com/learn/courses/udemy-labs-certified-kubernetes-administrator-with-practice-tests/module/8e4261a6-bac4-4dfe-82c5-0a1bb8c527da/lesson/5f131c63-820e-4c1b-9c0b-9cc4ea81e22a?utm_source=udemy&utm_medium=referral&utm_campaign=kubernetes
 ---
 
 ## How and where to define it
 **spec.tolerations** <[]Tolerations>
 
+```yaml
+tolerations:
+- key: "key1"
+  operator: "Equal"
+  value: "value1"
+  effect: "NoSchedule"
+  
+OR
+
+tolerations:
+- key: "key1"
+  operator: "Exists"
+  effect: "NoSchedule"
+```
 
 ## Why we need it
 [Affinity]([[Affinity and anti-affinity]]) is a properties of [Pods]([[pod|pods]]) that attracts nodes. Taints do the opposite.
@@ -21,6 +36,7 @@ Tolerations allow scheduling, but *does* *not guarantee allocation*.
 ```bash
 kubectl taint nodes node1 key1=value1:<effect>
 ```
+(Add ' - ' at the end to remvoe the taint)
 
 effects are:
 * NoSchedule - Do not allow new pods to schedule onto the node unless
@@ -34,6 +50,10 @@ effects are:
 
 * NoExecute -  Evict any already-running pods that do not tolerate the taint. Currently enforced by **NodeController**.
 
+
+
+
+### Need cleanup under this
 
 Taint is like a bug spray, we spray ourselves to get rid of a bug. But there are some bugs that are tolerant and can approach.
 
