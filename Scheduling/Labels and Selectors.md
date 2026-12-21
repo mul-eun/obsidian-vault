@@ -1,4 +1,10 @@
-
+---
+tags:
+  - labels
+  - selectors
+aliases:
+Documentation: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+---
 
 ## Labels
 It helps us add properties to an item
