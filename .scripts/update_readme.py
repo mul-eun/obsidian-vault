@@ -30,19 +30,20 @@ DESCRIPTIONS = {
     "Vim cheatsheet": "Survive editing YAML in the exam terminal",
 }
 
-EMOJI = {
-    "architecture": "🏗️", "workloads": "📦", "services": "🌐", "kubectl": "⌨️",
-    "scheduling": "🎯", "tools": "🧰", "networking": "🔌", "storage": "💾",
-    "security": "🔐", "not having a place yet": "📥", "logging": "📜", "monitoring": "📈", "labs": "🧪",
-}
+# Emoji and other pictographs, stripped from titles and summaries.
+EMOJI = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2300-\u23FF\uFE0F\u200D]"
+)
 
 
-def wiki_to_text(s: str) -> str:
+def clean(s: str, capitalize: bool = True) -> str:
     s = re.sub(r"\[\[[^\]|]*\|([^\]]+)\]\]", r"\1", s)
     s = re.sub(r"\[\[([^\]#]+)(#[^\]]*)?\]\]", r"\1", s)
-    s = s.replace("**", "").replace("|", "\\|").strip()
-    s = s[:1].upper() + s[1:]
-    return s if len(s) <= 90 else s[:87].rstrip() + "…"
+    s = EMOJI.sub("", s).replace("**", "").replace("|", "\\|")
+    s = re.sub(r"\s+", " ", s).strip()
+    if capitalize:
+        s = s[:1].upper() + s[1:]
+    return s if len(s) <= 90 else s[:87].rstrip() + "..."
 
 
 def parse_start_here():
@@ -56,7 +57,7 @@ def parse_start_here():
                 order.append(m.group(1))
         m = re.match(r"\s*- \[.\] (\d+)\. \[\[([^\]|#]+)[^\]]*\]\]\s*:\s*(.+)", line)
         if m:
-            info[m.group(2)] = (m.group(1), wiki_to_text(m.group(3)))
+            info[m.group(2)] = (m.group(1), clean(m.group(3)))
     return info, order
 
 
@@ -69,61 +70,76 @@ def note_meta(path: Path):
         desc = d and d.group(1).strip().strip("\"'")
         text = text[fm.end():]
     h1 = re.search(r"^# (.+)$", text, re.M)
-    title = h1.group(1).strip() if h1 else path.stem
+    title = clean(h1.group(1), capitalize=False) if h1 else path.stem
     desc = desc or DESCRIPTIONS.get(path.stem)
     if not desc:
         text = re.sub(r"^```.*?^```", "", text, flags=re.S | re.M)
         b = re.search(r"^\s*[-*] (?!\[.\])(.+)$", text, re.M)
         desc = b.group(1) if b else ""
-    return title, wiki_to_text(desc)
+    return title, clean(desc)
 
 
 def section_title(rel_dir: Path) -> str:
-    name = rel_dir.name
-    m = re.match(r"(\d+)\s+(.+)", name)
-    label = f"{m.group(1)} · {m.group(2)}" if m else name
-    emoji = EMOJI.get((m.group(2) if m else name).lower(), "📁")
-    return emoji, label
+    m = re.match(r"(\d+)\s+(.+)", rel_dir.name)
+    return f"{m.group(1)} · {m.group(2)}" if m else rel_dir.name
 
 
-def link(path: Path) -> str:
-    return quote(path.relative_to(VAULT).as_posix())
+def tree(paths) -> list:
+    """`tree`-style listing of the notes, like the real command prints it."""
+    root = {}
+    for p in paths:
+        node = root
+        for part in p.relative_to(VAULT).parts:
+            node = node.setdefault(part, {})
+
+    def walk(node, prefix):
+        items = sorted(node, key=lambda k: (not node[k], k.lower()))
+        for i, name in enumerate(items):
+            last = i == len(items) - 1
+            yield prefix + ("└── " if last else "├── ") + (name + "/" if node[name] else name)
+            yield from walk(node[name], prefix + ("    " if last else "│   "))
+
+    dirs = {a for p in paths for a in p.relative_to(VAULT).parents if a != Path(".")}
+    return [".", *walk(root, ""), "", f"{len(dirs)} directories, {len(paths)} files"]
 
 
 def build() -> str:
     info, order = parse_start_here()
     rank = {n: i for i, n in enumerate(order)}
-    groups = {}
+    groups, all_notes = {}, []
     for p in sorted(VAULT.rglob("*.md")):
         rel = p.relative_to(VAULT)
-        if set(rel.parts) & SKIP_DIRS or rel.parent == Path(".") or p == START_HERE:
+        if set(rel.parts) & SKIP_DIRS or rel.parent == Path("."):
             continue
-        groups.setdefault(rel.parent, []).append(p)
+        all_notes.append(p)
+        if p != START_HERE:
+            groups.setdefault(rel.parent, []).append(p)
 
-    out, flow = [], []
     def dir_key(d):
         top = d.parts[0]
         return (LAST.index(top) if top in LAST else -1, d.as_posix().lower())
 
+    out, flow = ["## Index", ""], []
     for rel_dir in sorted(groups, key=dir_key):
-        emoji, label = section_title(rel_dir)
+        label = section_title(rel_dir)
         if rel_dir.parts[0] not in NO_FLOW:
-            flow.append(f"{emoji} {label.split(' · ')[-1]}")
+            flow.append(label.split(" · ")[-1])
         notes = sorted(groups[rel_dir], key=lambda p: (rank.get(p.stem, 10**6), p.stem.lower()))
         numbered = any(p.stem in info for p in notes)
-        out += [f"### {emoji} {label}", ""]
-        out += ["| # | Note | What it covers |", "|:-:|---|---|"] if numbered else ["| Note | What it covers |", "|---|---|"]
+        out += [f"### {label}", "", f"`{rel_dir.as_posix()}/`", ""]
+        out += ["| # | Note | Summary |", "|--:|---|---|"] if numbered else ["| Note | Summary |", "|---|---|"]
         for p in notes:
             title, desc = note_meta(p)
             num, start_desc = info.get(p.stem, ("", None))
-            row = f"[{title}]({link(p)}) | {start_desc or desc or '—'}"
+            row = f"[{title}]({quote(p.relative_to(VAULT).as_posix())}) | {start_desc or desc or '-'}"
             out.append(f"| {num} | {row} |" if numbered else f"| {row} |")
         out.append("")
 
     nodes = [f'    N{i}["{t}"]' for i, t in enumerate(flow)]
     edges = [f"    N{i} --> N{i + 1}" for i in range(len(flow) - 1)]
-    diagram = ["```mermaid", "flowchart LR", *nodes, *edges, "```", ""]
-    return "\n".join([BEGIN, "", *diagram, *out, END])
+    lp = ["## Learning path", "", "```mermaid", "flowchart LR", *nodes, *edges, "```", ""]
+    tr = ["## Layout", "", "```console", "$ tree --dirsfirst -P '*.md' --prune", *tree(all_notes), "```", ""]
+    return "\n".join([BEGIN, "", *lp, *tr, *out, END])
 
 
 def main():
