@@ -1,0 +1,76 @@
+{
+  "nativeSettingsVersion": 1,
+  "associations": {},
+  "reader": {
+    "brightness": 100,
+    "contrast": 100,
+    "sepia": 0,
+    "readingMode": "scroll",
+    "fontSize": 100,
+    "theme": "system",
+    "bookFont": "publisher",
+    "lineSpacing": 0,
+    "measure": "normal",
+    "justify": false,
+    "darkFigures": false
+  },
+  "positions": {},
+  "targetCopies": {},
+  "nativeProgress": {},
+  "localVaultTargets": {},
+  "appLinkPaths": {},
+  "archiveFiles": {},
+  "remoteSources": {},
+  "approvedSources": [],
+  "remoteHistory": {},
+  "nativeDrafts": [],
+  "annotationMarkdownSettings": {
+    "includePrefix": true,
+    "includePostfix": true,
+    "highlightHighlightedText": true
+  },
+  "customDefaultPath": "",
+  "autoOpen": false,
+  "nativeInks": {
+    "last": "yellow",
+    "style": "highlight",
+    "textSize": "medium",
+    "labels": {}
+  },
+  "nativeSelectionKeys": {
+    "mark": "h",
+    "note": "a",
+    "style": "s"
+  },
+  "nativeSummary": {
+    "style": "callout",
+    "links": true,
+    "template": ""
+  },
+  "nativeDisplay": {
+    "compact": false,
+    "alwaysActions": false,
+    "composer": "page",
+    "sidebarOnOpen": true,
+    "foldData": true,
+    "embeddedHighlights": true,
+    "embeddedAnnotate": true,
+    "targetAlias": "",
+    "writeTargetAlias": false,
+    "zoteroFolder": "",
+    "calibreLibraries": "",
+    "linkTemplate": "",
+    "noteHeading": "# Annotations",
+    "writeUnder": "",
+    "annotationHeadings": false,
+    "headingLevel": 3,
+    "progressProperty": false,
+    "noteTemplate": "",
+    "tabletDocked": false,
+    "referenceFolder": "",
+    "copySources": false,
+    "copyFolder": "Annotator sources",
+    "copyFoldersUsed": [],
+    "titleProperty": ""
+  }
+}

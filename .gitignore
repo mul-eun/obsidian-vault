@@ -1,0 +1,7 @@
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/plugins/*/data.json.backup*
+.obsidian/plugins/*/native-upgrade-backup*
+.trash/
+.DS_Store
