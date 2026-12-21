@@ -26,51 +26,58 @@ The notes are written for [Obsidian](https://obsidian.md), but they're plain Mar
 
 ## 🗺️ Learning path
 
+<!-- AUTO-INDEX:START -->
+
 ```mermaid
 flowchart LR
-    A["🏗️ Architecture"] --> B["📦 Workloads"]
-    B --> C["🌐 Services"]
-    C --> D["⌨️ kubectl"]
-    D --> E["🎯 Scheduling"]
+    N0["🏗️ Architecture"]
+    N1["📦 Workloads"]
+    N2["🌐 Services"]
+    N3["⌨️ kubectl"]
+    N4["🎯 Scheduling"]
+    N0 --> N1
+    N1 --> N2
+    N2 --> N3
+    N3 --> N4
 ```
 
 ### 🏗️ 01 · Architecture
 
 | # | Note | What it covers |
 |:-:|---|---|
-| 1 | [Kubernetes](Core%20concepts/01%20Architecture/Kubernetes.md) | The big picture: master and worker nodes |
-| 2 | [Docker vs containerd](Core%20concepts/01%20Architecture/Docker%20vs%20containerd.md) | What actually runs the containers |
-| 3 | [etcd](Core%20concepts/01%20Architecture/ETCD.md) | Where the cluster state lives |
-| 4 | [kube-apiserver](Core%20concepts/01%20Architecture/kube-apiserver.md) | The front door to the cluster |
-| 5 | [kube-controller-manager](Core%20concepts/01%20Architecture/kube%20controller%20manager.md) | Keeps the cluster in the desired state |
-| 6 | [kube-scheduler](Core%20concepts/01%20Architecture/kube%20scheduler.md) | Decides where pods run |
-| 7 | [kubelet](Core%20concepts/01%20Architecture/kubelet.md) | The captain of each worker node |
-| 8 | [kube-proxy](Core%20concepts/01%20Architecture/kube-proxy.md) | Networking between services |
+| 1 | [☸️ Kubernetes](Core%20concepts/01%20Architecture/Kubernetes.md) | The big picture, master and worker nodes |
+| 2 | [🐳 Docker vs containerd](Core%20concepts/01%20Architecture/Docker%20vs%20containerd.md) | What actually runs the containers |
+| 3 | [🗄️ etcd](Core%20concepts/01%20Architecture/ETCD.md) | Where the cluster state lives |
+| 4 | [🚪 kube-apiserver](Core%20concepts/01%20Architecture/kube-apiserver.md) | The front door to the cluster |
+| 5 | [🏢 kube-controller-manager](Core%20concepts/01%20Architecture/kube%20controller%20manager.md) | Keeps the cluster in the desired state |
+| 6 | [🧭 kube-scheduler](Core%20concepts/01%20Architecture/kube%20scheduler.md) | Decides where pods run |
+| 7 | [⚓ kubelet](Core%20concepts/01%20Architecture/kubelet.md) | The captain of each worker node |
+| 8 | [🔀 kube-proxy](Core%20concepts/01%20Architecture/kube-proxy.md) | Networking between services |
 
 ### 📦 02 · Workloads
 
 | # | Note | What it covers |
 |:-:|---|---|
-| 9 | [Pods](Core%20concepts/02%20Workloads/pod.md) | The smallest thing you deploy |
-| 10 | [ReplicaSets](Core%20concepts/02%20Workloads/ReplicaSets.md) | Keep N copies of a pod running |
-| 11 | [Deployments](Core%20concepts/02%20Workloads/Deployments.md) | Rolling updates and rollbacks |
-| 12 | [Namespaces](Core%20concepts/02%20Workloads/Namespaces.md) | Group and isolate resources |
+| 9 | [📦 Pod](Core%20concepts/02%20Workloads/pod.md) | The smallest thing you deploy |
+| 10 | [🔁 ReplicaSets](Core%20concepts/02%20Workloads/ReplicaSets.md) | Keep N copies of a pod running |
+| 11 | [Deployments](Core%20concepts/02%20Workloads/Deployments.md) | Rolling updates + rollbacks on top of ReplicaSets |
+| 12 | [🏠 Namespaces](Core%20concepts/02%20Workloads/Namespaces.md) | Group and isolate resources, DNS between them |
 
 ### 🌐 03 · Services
 
 | # | Note | What it covers |
 |:-:|---|---|
-| 13 | [Services](Core%20concepts/03%20Services/Services.md) | A stable name and IP in front of pods |
-| | ↳ [NodePort](Core%20concepts/03%20Services/NodePort%20Service.md) | Expose a port on every node |
-| | ↳ [ClusterIP](Core%20concepts/03%20Services/ClusterIP%20Service.md) | Internal-only virtual IP |
-| | ↳ [LoadBalancer](Core%20concepts/03%20Services/LoadBalancer%20Service.md) | Cloud load balancer in front |
+| 13 | [🔌 Services](Core%20concepts/03%20Services/Services.md) | A stable name + IP in front of pods |
+|  | [🚪 NodePort Service](Core%20concepts/03%20Services/NodePort%20Service.md) | Expose a port on every node |
+|  | [🧩 ClusterIP Service](Core%20concepts/03%20Services/ClusterIP%20Service.md) | Internal-only virtual IP, the default type |
+|  | [⚖️ LoadBalancer Service](Core%20concepts/03%20Services/LoadBalancer%20Service.md) | Cloud load balancer in front |
 
 ### ⌨️ 04 · kubectl
 
 | # | Note | What it covers |
 |:-:|---|---|
-| 14 | [Imperative vs Declarative](Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | Steps vs desired state |
-| 15 | [Imperative commands](Core%20concepts/04%20kubectl/Imperative%20commands.md) | Exam tips, `--dry-run=client -o yaml` |
+| 14 | [🧭 Imperative vs Declarative](Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | Steps vs desired state |
+| 15 | [⚡ Imperative commands (exam tips)](Core%20concepts/04%20kubectl/Imperative%20commands.md) | Exam tips, generate YAML with `--dry-run=client -o yaml` |
 
 ### 🎯 Scheduling
 
@@ -80,14 +87,23 @@ flowchart LR
 | [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Taints and tolerations](Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
----
+### 🧰 Tools
 
-## 🧰 Cheat sheets
+| Note | What it covers |
+|---|---|
+| [☸️ k8s cheatsheet](Tools/k8s%20cheatsheet.md) | `kubectl` commands and my aliases |
+| [⌨️ Vim cheatsheet](Tools/Vim%20cheatsheet.md) | Survive editing YAML in the exam terminal |
 
-Keep these open while practising:
+### 📥 Not having a place yet
 
-- ☸️ **[k8s cheatsheet](Tools/k8s%20cheatsheet.md)**: `kubectl` commands and my aliases
-- ✏️ **[Vim cheatsheet](Tools/Vim%20cheatsheet.md)**: survive editing YAML in the exam terminal
+| Note | What it covers |
+|---|---|
+| [Affinity and anti-affinity](Not%20having%20a%20place%20yet/Affinity%20and%20anti-affinity.md) | Attract pods to nodes, or keep them apart |
+
+<!-- AUTO-INDEX:END -->
+
+> [!NOTE]
+> The index above is generated by `.scripts/update_readme.py` on every commit. Add a note to a folder and it shows up here.
 
 ---
 
