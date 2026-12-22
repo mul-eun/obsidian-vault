@@ -138,7 +138,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Affinity and anti-affinity](Scheduling/Affinity%20and%20anti-affinity.md) | Attract pods to nodes, or keep them apart |
+| [Affinity and anti-affinity](Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
 | [Basics](Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
 | [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Node Selectors](Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
