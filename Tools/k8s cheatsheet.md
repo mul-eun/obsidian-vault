@@ -6,25 +6,28 @@ aliases:
   - kubectl cheatsheet
   - k8s cheat sheet
 ---
-# ☸️ k8s cheatsheet
+# k8s cheatsheet
 
 - `k` = `kubectl` (alias in `~/.zshrc`)
 - most commands take `-n <ns>` → see [[Namespaces]]
 - not sure where a field goes → `k explain <kind>.spec`
 
+
+**k run --image=image --dry-run=client -o yml > spec.yml**
+
 ## My aliases
 
-| Alias | Runs |
-|---|---|
-| `k` | `kubectl` |
-| `kaf` / `kdf` | `kubectl apply -f` / `delete -f` |
+| Alias                   | Runs                                  |
+| ----------------------- | ------------------------------------- |
+| `k`                     | `kubectl`                             |
+| `kaf` / `kdf`           | `kubectl apply -f` / `delete -f`      |
 | `kgp` / `kgpw` / `kgpo` | `get pods` / `-w` (watch) / `-o wide` |
-| `kdp` | `describe pod` |
-| `kgn` / `kga` | `get nodes` / `get all` |
-| `kl` | `logs` |
-| `kex` | `exec -it` |
-| `kns <ns>` | switch namespace |
-| `kctx <ctx>` | switch context (cluster) |
+| `kdp`                   | `describe pod`                        |
+| `kgn` / `kga`           | `get nodes` / `get all`               |
+| `kl`                    | `logs`                                |
+| `kex`                   | `exec -it`                            |
+| `kns <ns>`              | switch namespace                      |
+| `kctx <ctx>`            | switch context (cluster)              |
 
 ## Run
 
