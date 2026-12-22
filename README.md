@@ -71,17 +71,17 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── Imperative commands.md
 │   │   └── Imperative vs Declarative.md
 │   └── 00 Start here.md
-├── Not having a place yet/
-│   └── Affinity and anti-affinity.md
 ├── Scheduling/
+│   ├── Affinity and anti-affinity.md
 │   ├── Basics.md
 │   ├── Labels and Selectors.md
+│   ├── Node Selectors.md
 │   └── Taints and tolerations.md
 └── Tools/
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 25 files
+7 directories, 26 files
 ```
 
 ## Index
@@ -138,8 +138,10 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
+| [Affinity and anti-affinity](Scheduling/Affinity%20and%20anti-affinity.md) | Attract pods to nodes, or keep them apart |
 | [Basics](Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
 | [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
+| [Node Selectors](Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
 | [Taints and tolerations](Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
 ### Tools
@@ -150,14 +152,6 @@ $ tree --dirsfirst -P '*.md' --prune
 |---|---|
 | [k8s cheatsheet](Tools/k8s%20cheatsheet.md) | `kubectl` commands and my aliases |
 | [Vim cheatsheet](Tools/Vim%20cheatsheet.md) | Survive editing YAML in the exam terminal |
-
-### Not having a place yet
-
-`Not having a place yet/`
-
-| Note | Summary |
-|---|---|
-| [Affinity and anti-affinity](Not%20having%20a%20place%20yet/Affinity%20and%20anti-affinity.md) | Attract pods to nodes, or keep them apart |
 
 <!-- AUTO-INDEX:END -->
 

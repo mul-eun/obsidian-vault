@@ -6,7 +6,7 @@ aliases:
   - kubectl cheatsheet
   - k8s cheat sheet
 ---
-# k8s cheatsheet
+ # k8s cheatsheet
 
 - `k` = `kubectl` (alias in `~/.zshrc`)
 - most commands take `-n <ns>` → see [[Namespaces]]
