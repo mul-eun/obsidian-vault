@@ -2,6 +2,7 @@
 tags:
   - k8s
   - scheduling
+  - notRTFM
 aliases:
   - resources
   - requests and limits

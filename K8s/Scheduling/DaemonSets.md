@@ -1,5 +1,6 @@
 ---
 tags:
+  - notRTFM
 Documentation: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
 Lab: https://uklabs.kodekloud.com/topic/practice-test-daemonsets-2/
 ---
