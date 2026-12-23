@@ -157,7 +157,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Affinity and anti-affinity](K8s/Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
 | [Basics](K8s/Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
 | [Custom Schedulers](K8s/Scheduling/Custom%20Schedulers.md) | - |
-| [DaemonSets](K8s/Scheduling/DaemonSets.md) | - |
+| [DaemonSets](K8s/Scheduling/DaemonSets.md) | Cluster storage |
 | [Labels and Selectors](K8s/Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Node Selectors](K8s/Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
 | [Priority](K8s/Scheduling/Priority.md) | - |
