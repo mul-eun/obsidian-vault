@@ -78,12 +78,13 @@ $ tree --dirsfirst -P '*.md' --prune
 │   ├── Labels and Selectors.md
 │   ├── Node Selectors.md
 │   ├── Resource requirements.md
+│   ├── Static Pods.md
 │   └── Taints and tolerations.md
 └── Tools/
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-7 directories, 28 files
+7 directories, 29 files
 ```
 
 ## Index
@@ -146,6 +147,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Node Selectors](Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
 | [Resource requirements](Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
+| [Static Pods](Scheduling/Static%20Pods.md) | - |
 | [Taints and tolerations](Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
 ### Tools
