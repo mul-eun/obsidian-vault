@@ -1,5 +1,7 @@
 ---
 aliases:
+Documentation: https://kubernetes.io/docs/concepts/workloads/pods/static-pods/
+Lab: https://uklabs.kodekloud.com/topic/practice-test-static-pods-2/
 ---
 
 What if there were no nodes, nothing, no Control Plane... just a worker node with a kubelet
@@ -8,3 +10,4 @@ What if there were no nodes, nothing, no Control Plane... just a worker node wit
 
 can only create pods like this
 
+--pod-manifest-path

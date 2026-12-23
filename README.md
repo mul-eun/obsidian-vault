@@ -23,7 +23,7 @@ ENTRYPOINT:
 Plain Markdown, written in [Obsidian](https://obsidian.md). Readable on GitHub; best in Obsidian, where `[[wikilinks]]`, collapsible callouts and the graph view work.
 
 > [!TIP]
-> Start at [`00 Start here`](Core%20concepts/00%20Start%20here.md): the full learning path, in order, with checkboxes.
+> Start at [`00 Start here`](00%20Start%20here.md): the full learning path, in order, with checkboxes.
 
 <!-- AUTO-INDEX:START -->
 
@@ -31,15 +31,17 @@ Plain Markdown, written in [Obsidian](https://obsidian.md). Readable on GitHub; 
 
 ```mermaid
 flowchart LR
-    N0["Architecture"]
-    N1["Workloads"]
-    N2["Services"]
-    N3["kubectl"]
-    N4["Scheduling"]
+    N0["Core concepts"]
+    N1["Architecture"]
+    N2["Workloads"]
+    N3["Services"]
+    N4["kubectl"]
+    N5["Scheduling"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
     N3 --> N4
+    N4 --> N5
 ```
 
 ## Layout
@@ -47,108 +49,117 @@ flowchart LR
 ```console
 $ tree --dirsfirst -P '*.md' --prune
 .
-├── Core concepts/
-│   ├── 01 Architecture/
-│   │   ├── Docker vs containerd.md
-│   │   ├── ETCD.md
-│   │   ├── kube controller manager.md
-│   │   ├── kube scheduler.md
-│   │   ├── kube-apiserver.md
-│   │   ├── kube-proxy.md
-│   │   ├── kubelet.md
-│   │   └── Kubernetes.md
-│   ├── 02 Workloads/
-│   │   ├── Deployments.md
-│   │   ├── Namespaces.md
-│   │   ├── pod.md
-│   │   └── ReplicaSets.md
-│   ├── 03 Services/
-│   │   ├── ClusterIP Service.md
-│   │   ├── LoadBalancer Service.md
-│   │   ├── NodePort Service.md
-│   │   └── Services.md
-│   ├── 04 kubectl/
-│   │   ├── Imperative commands.md
-│   │   └── Imperative vs Declarative.md
-│   └── 00 Start here.md
-├── Scheduling/
-│   ├── Affinity and anti-affinity.md
-│   ├── Basics.md
-│   ├── DaemonSets.md
-│   ├── Labels and Selectors.md
-│   ├── Node Selectors.md
-│   ├── Resource requirements.md
-│   ├── Static Pods.md
-│   └── Taints and tolerations.md
+├── K8s/
+│   ├── Core concepts/
+│   │   ├── 01 Architecture/
+│   │   │   ├── Docker vs containerd.md
+│   │   │   ├── ETCD.md
+│   │   │   ├── kube controller manager.md
+│   │   │   ├── kube scheduler.md
+│   │   │   ├── kube-apiserver.md
+│   │   │   ├── kube-proxy.md
+│   │   │   ├── kubelet.md
+│   │   │   └── Kubernetes.md
+│   │   ├── 02 Workloads/
+│   │   │   ├── Deployments.md
+│   │   │   ├── Namespaces.md
+│   │   │   ├── pod.md
+│   │   │   └── ReplicaSets.md
+│   │   ├── 03 Services/
+│   │   │   ├── ClusterIP Service.md
+│   │   │   ├── LoadBalancer Service.md
+│   │   │   ├── NodePort Service.md
+│   │   │   └── Services.md
+│   │   ├── 04 kubectl/
+│   │   │   ├── Imperative commands.md
+│   │   │   └── Imperative vs Declarative.md
+│   │   └── 00 Start here.md
+│   └── Scheduling/
+│       ├── Affinity and anti-affinity.md
+│       ├── Basics.md
+│       ├── DaemonSets.md
+│       ├── Labels and Selectors.md
+│       ├── Node Selectors.md
+│       ├── Resource requirements.md
+│       ├── Static Pods.md
+│       └── Taints and tolerations.md
 └── Tools/
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-7 directories, 29 files
+8 directories, 29 files
 ```
 
 ## Index
 
-### 01 · Architecture
+### Core concepts
 
-`Core concepts/01 Architecture/`
-
-| # | Note | Summary |
-|--:|---|---|
-| 1 | [Kubernetes](Core%20concepts/01%20Architecture/Kubernetes.md) | The big picture, master and worker nodes |
-| 2 | [Docker vs containerd](Core%20concepts/01%20Architecture/Docker%20vs%20containerd.md) | What actually runs the containers |
-| 3 | [etcd](Core%20concepts/01%20Architecture/ETCD.md) | Where the cluster state lives |
-| 4 | [kube-apiserver](Core%20concepts/01%20Architecture/kube-apiserver.md) | The front door to the cluster |
-| 5 | [kube-controller-manager](Core%20concepts/01%20Architecture/kube%20controller%20manager.md) | Keeps the cluster in the desired state |
-| 6 | [kube-scheduler](Core%20concepts/01%20Architecture/kube%20scheduler.md) | Decides where pods run |
-| 7 | [kubelet](Core%20concepts/01%20Architecture/kubelet.md) | The captain of each worker node |
-| 8 | [kube-proxy](Core%20concepts/01%20Architecture/kube-proxy.md) | Networking between services |
-
-### 02 · Workloads
-
-`Core concepts/02 Workloads/`
-
-| # | Note | Summary |
-|--:|---|---|
-| 9 | [Pod](Core%20concepts/02%20Workloads/pod.md) | The smallest thing you deploy |
-| 10 | [ReplicaSets](Core%20concepts/02%20Workloads/ReplicaSets.md) | Keep N copies of a pod running |
-| 11 | [Deployments](Core%20concepts/02%20Workloads/Deployments.md) | Rolling updates + rollbacks on top of ReplicaSets |
-| 12 | [Namespaces](Core%20concepts/02%20Workloads/Namespaces.md) | Group and isolate resources, DNS between them |
-
-### 03 · Services
-
-`Core concepts/03 Services/`
-
-| # | Note | Summary |
-|--:|---|---|
-| 13 | [Services](Core%20concepts/03%20Services/Services.md) | A stable name + IP in front of pods |
-|  | [NodePort Service](Core%20concepts/03%20Services/NodePort%20Service.md) | Expose a port on every node |
-|  | [ClusterIP Service](Core%20concepts/03%20Services/ClusterIP%20Service.md) | Internal-only virtual IP, the default type |
-|  | [LoadBalancer Service](Core%20concepts/03%20Services/LoadBalancer%20Service.md) | Cloud load balancer in front |
-
-### 04 · kubectl
-
-`Core concepts/04 kubectl/`
-
-| # | Note | Summary |
-|--:|---|---|
-| 14 | [Imperative vs Declarative](Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | Steps vs desired state |
-| 15 | [Imperative commands (exam tips)](Core%20concepts/04%20kubectl/Imperative%20commands.md) | Exam tips, generate YAML with `--dry-run=client -o yaml` |
-
-### Scheduling
-
-`Scheduling/`
+`K8s/Core concepts/`
 
 | Note | Summary |
 |---|---|
-| [Affinity and anti-affinity](Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
-| [Basics](Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
-| [DaemonSets](Scheduling/DaemonSets.md) | - |
-| [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
-| [Node Selectors](Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
-| [Resource requirements](Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
-| [Static Pods](Scheduling/Static%20Pods.md) | - |
-| [Taints and tolerations](Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
+| [Kubernetes core concepts: start here](K8s/Core%20concepts/00%20Start%20here.md) | NodePort, ClusterIP, LoadBalancer |
+
+### 01 · Architecture
+
+`K8s/Core concepts/01 Architecture/`
+
+| Note | Summary |
+|---|---|
+| [Docker vs containerd](K8s/Core%20concepts/01%20Architecture/Docker%20vs%20containerd.md) | Kubernetes doesn't need Docker |
+| [etcd](K8s/Core%20concepts/01%20Architecture/ETCD.md) | Distributed, reliable key-value store |
+| [kube-controller-manager](K8s/Core%20concepts/01%20Architecture/kube%20controller%20manager.md) | Manages the controllers in Kubernetes |
+| [kube-scheduler](K8s/Core%20concepts/01%20Architecture/kube%20scheduler.md) | Decides which node each pod runs on |
+| [kube-apiserver](K8s/Core%20concepts/01%20Architecture/kube-apiserver.md) | Primary management component of Kubernetes |
+| [kube-proxy](K8s/Core%20concepts/01%20Architecture/kube-proxy.md) | Runs on every worker node |
+| [kubelet](K8s/Core%20concepts/01%20Architecture/kubelet.md) | The captain of each worker node |
+| [Kubernetes](K8s/Core%20concepts/01%20Architecture/Kubernetes.md) | Runs containers across a group of machines (a cluster) |
+
+### 02 · Workloads
+
+`K8s/Core concepts/02 Workloads/`
+
+| Note | Summary |
+|---|---|
+| [Deployments](K8s/Core%20concepts/02%20Workloads/Deployments.md) | Deploy: |
+| [Namespaces](K8s/Core%20concepts/02%20Workloads/Namespaces.md) | Like family names → used to group things |
+| [Pod](K8s/Core%20concepts/02%20Workloads/pod.md) | Smallest unit we can create in Kubernetes |
+| [ReplicaSets](K8s/Core%20concepts/02%20Workloads/ReplicaSets.md) | Managed by the replication controller, part of kube-controller-manager |
+
+### 03 · Services
+
+`K8s/Core concepts/03 Services/`
+
+| Note | Summary |
+|---|---|
+| [ClusterIP Service](K8s/Core%20concepts/03%20Services/ClusterIP%20Service.md) | Internal-only virtual IP, the default type |
+| [LoadBalancer Service](K8s/Core%20concepts/03%20Services/LoadBalancer%20Service.md) | Cloud load balancer in front |
+| [NodePort Service](K8s/Core%20concepts/03%20Services/NodePort%20Service.md) | Expose a port on every node |
+| [Services](K8s/Core%20concepts/03%20Services/Services.md) | A Kubernetes object, just like pods, ReplicaSets or Deployments |
+
+### 04 · kubectl
+
+`K8s/Core concepts/04 kubectl/`
+
+| Note | Summary |
+|---|---|
+| [Imperative commands (exam tips)](K8s/Core%20concepts/04%20kubectl/Imperative%20commands.md) | Day to day → mostly declarative (YAML files, see Imperative vs Declarative) |
+| [Imperative vs Declarative](K8s/Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | In IaC (and in k8s), two ways to get to the same result |
+
+### Scheduling
+
+`K8s/Scheduling/`
+
+| Note | Summary |
+|---|---|
+| [Affinity and anti-affinity](K8s/Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
+| [Basics](K8s/Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
+| [DaemonSets](K8s/Scheduling/DaemonSets.md) | - |
+| [Labels and Selectors](K8s/Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
+| [Node Selectors](K8s/Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
+| [Resource requirements](K8s/Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
+| [Static Pods](K8s/Scheduling/Static%20Pods.md) | - |
+| [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
 ### Tools
 
