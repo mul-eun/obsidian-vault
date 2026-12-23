@@ -76,7 +76,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   ├── Basics.md
 │   ├── Labels and Selectors.md
 │   ├── Node Selectors.md
-│   ├── Resource requuirements.md
+│   ├── Resource requirements.md
 │   └── Taints and tolerations.md
 └── Tools/
     ├── k8s cheatsheet.md
@@ -143,7 +143,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Basics](Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
 | [Labels and Selectors](Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Node Selectors](Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
-| [Resource requuirements](Scheduling/Resource%20requuirements.md) | With any limit set, one pod can consume all CPU resources, any other POD would have tro... |
+| [Resource requirements](Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
 | [Taints and tolerations](Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
 ### Tools
