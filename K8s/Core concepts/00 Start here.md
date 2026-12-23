@@ -6,6 +6,8 @@ tags: [k8s, index]
 > [!abstract] How to use these notes
 > Read the notes in the order below. Each one ends with **Check yourself** questions: try to answer, then click to reveal. Tick a box when you're done with a note.
 
+Big picture, with diagrams: [[00 How it all fits together]]
+
 ## Learning path
 
 ### 01 Architecture

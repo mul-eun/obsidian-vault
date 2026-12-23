@@ -31,17 +31,19 @@ Plain Markdown, written in [Obsidian](https://obsidian.md). Readable on GitHub; 
 
 ```mermaid
 flowchart LR
-    N0["Core concepts"]
-    N1["Architecture"]
-    N2["Workloads"]
-    N3["Services"]
-    N4["kubectl"]
-    N5["Scheduling"]
+    N0["K8s"]
+    N1["Core concepts"]
+    N2["Architecture"]
+    N3["Workloads"]
+    N4["Services"]
+    N5["kubectl"]
+    N6["Scheduling"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
     N3 --> N4
     N4 --> N5
+    N5 --> N6
 ```
 
 ## Layout
@@ -74,25 +76,34 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   ├── Imperative commands.md
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
-│   └── Scheduling/
-│       ├── Affinity and anti-affinity.md
-│       ├── Basics.md
-│       ├── Custom Schedulers.md
-│       ├── DaemonSets.md
-│       ├── Labels and Selectors.md
-│       ├── Node Selectors.md
-│       ├── Priority.md
-│       ├── Resource requirements.md
-│       ├── Static Pods.md
-│       └── Taints and tolerations.md
+│   ├── Scheduling/
+│   │   ├── Affinity and anti-affinity.md
+│   │   ├── Basics.md
+│   │   ├── Custom Schedulers.md
+│   │   ├── DaemonSets.md
+│   │   ├── Labels and Selectors.md
+│   │   ├── Node Selectors.md
+│   │   ├── Priority.md
+│   │   ├── Resource requirements.md
+│   │   ├── Static Pods.md
+│   │   └── Taints and tolerations.md
+│   └── 00 How it all fits together.md
 └── Tools/
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 31 files
+8 directories, 32 files
 ```
 
 ## Index
+
+### K8s
+
+`K8s/`
+
+| Note | Summary |
+|---|---|
+| [How it all fits together](K8s/00%20How%20it%20all%20fits%20together.md) | How every note connects, from kubectl to a running pod |
 
 ### Core concepts
 
