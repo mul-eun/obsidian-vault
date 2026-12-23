@@ -77,6 +77,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   └── Scheduling/
 │       ├── Affinity and anti-affinity.md
 │       ├── Basics.md
+│       ├── Custom Schedulers.md
 │       ├── DaemonSets.md
 │       ├── Labels and Selectors.md
 │       ├── Node Selectors.md
@@ -88,7 +89,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 30 files
+8 directories, 31 files
 ```
 
 ## Index
@@ -155,6 +156,7 @@ $ tree --dirsfirst -P '*.md' --prune
 |---|---|
 | [Affinity and anti-affinity](K8s/Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
 | [Basics](K8s/Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
+| [Custom Schedulers](K8s/Scheduling/Custom%20Schedulers.md) | - |
 | [DaemonSets](K8s/Scheduling/DaemonSets.md) | - |
 | [Labels and Selectors](K8s/Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
 | [Node Selectors](K8s/Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
