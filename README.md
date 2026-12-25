@@ -85,6 +85,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── Node Selectors.md
 │   │   ├── Priority.md
 │   │   ├── Resource requirements.md
+│   │   ├── Scheduler Profiles.md
 │   │   ├── Static Pods.md
 │   │   └── Taints and tolerations.md
 │   └── 00 How it all fits together.md
@@ -92,7 +93,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 32 files
+8 directories, 33 files
 ```
 
 ## Index
@@ -173,6 +174,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Node Selectors](K8s/Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
 | [Priority](K8s/Scheduling/Priority.md) | - |
 | [Resource requirements](K8s/Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
+| [Scheduler Profiles](K8s/Scheduling/Scheduler%20Profiles.md) | - |
 | [Static Pods](K8s/Scheduling/Static%20Pods.md) | - |
 | [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
 
