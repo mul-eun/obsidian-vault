@@ -2,7 +2,7 @@
 tags:
   - lifecycle
 Documentation: https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/
-Lab:
+Lab: https://uklabs.kodekloud.com/topic/practice-test-rolling-updates-and-rollbacks-2/
 ---
 A new rollout creates a new [[ReplicaSets|ReplicaSet]]
 
@@ -15,4 +15,7 @@ kubectl rollout history deployment/<deployment-name>
 - RecreateStrategy: Destroy all instances, deploy all new pods (downtime)
 - RollingUpdate: We take down old ver, we brign up new ver one by one (no downtime) **(DEFAULT)**
 
+
+Rollback:
+- kubectl rollout undo deployment <deployment-name>
 
