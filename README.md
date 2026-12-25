@@ -77,6 +77,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
 │   ├── Scheduling/
+│   │   ├── Admission Controller.md
 │   │   ├── Affinity and anti-affinity.md
 │   │   ├── Basics.md
 │   │   ├── Custom Schedulers.md
@@ -93,7 +94,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 33 files
+8 directories, 34 files
 ```
 
 ## Index
@@ -166,6 +167,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
+| [Admission Controller](K8s/Scheduling/Admission%20Controller.md) | - |
 | [Affinity and anti-affinity](K8s/Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
 | [Basics](K8s/Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
 | [Custom Schedulers](K8s/Scheduling/Custom%20Schedulers.md) | - |
