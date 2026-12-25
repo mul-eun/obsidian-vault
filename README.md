@@ -81,6 +81,8 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
 │   ├── Lifecycle Management/
+│   │   ├── Commands and Arguments in Docker.md
+│   │   ├── Configuring Applications.md
 │   │   └── Rolling updates & rollbacks.md
 │   ├── Monitoring/
 │   │   ├── Application Logs.md
@@ -103,7 +105,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-10 directories, 37 files
+10 directories, 39 files
 ```
 
 ## Index
@@ -176,6 +178,8 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
+| [Commands and Arguments in Docker](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20Docker.md) | - |
+| [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | - |
 | [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | RecreateStrategy: Destroy all instances, deploy all new pods (downtime) |
 
 ### Monitoring
