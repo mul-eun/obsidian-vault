@@ -79,7 +79,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
 │   ├── Monitorng/
-│   │   ├── C.md
+│   │   ├── Application Logs.md
 │   │   └── Cluster Components.md
 │   ├── Scheduling/
 │   │   ├── Admission Controller.md
@@ -172,7 +172,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [C](K8s/Monitorng/C.md) | - |
+| [Application Logs](K8s/Monitorng/Application%20Logs.md) | - |
 | [Cluster Components](K8s/Monitorng/Cluster%20Components.md) | - |
 
 ### Scheduling

@@ -1,4 +1,6 @@
 ---
+tags:
+  - monitoring
 Documentation:
 Lab: https://uklabs.kodekloud.com/topic/practice-test-monitor-cluster-components-2/
 ---
