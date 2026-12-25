@@ -37,13 +37,15 @@ flowchart LR
     N3["Workloads"]
     N4["Services"]
     N5["kubectl"]
-    N6["Scheduling"]
+    N6["Monitorng"]
+    N7["Scheduling"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
     N3 --> N4
     N4 --> N5
     N5 --> N6
+    N6 --> N7
 ```
 
 ## Layout
@@ -76,6 +78,9 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   ├── Imperative commands.md
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
+│   ├── Monitorng/
+│   │   ├── C.md
+│   │   └── Cluster Components.md
 │   ├── Scheduling/
 │   │   ├── Admission Controller.md
 │   │   ├── Affinity and anti-affinity.md
@@ -94,7 +99,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-8 directories, 34 files
+9 directories, 36 files
 ```
 
 ## Index
@@ -160,6 +165,15 @@ $ tree --dirsfirst -P '*.md' --prune
 |---|---|
 | [Imperative commands (exam tips)](K8s/Core%20concepts/04%20kubectl/Imperative%20commands.md) | Day to day → mostly declarative (YAML files, see Imperative vs Declarative) |
 | [Imperative vs Declarative](K8s/Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | In IaC (and in k8s), two ways to get to the same result |
+
+### Monitorng
+
+`K8s/Monitorng/`
+
+| Note | Summary |
+|---|---|
+| [C](K8s/Monitorng/C.md) | - |
+| [Cluster Components](K8s/Monitorng/Cluster%20Components.md) | - |
 
 ### Scheduling
 
