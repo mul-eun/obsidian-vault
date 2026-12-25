@@ -176,7 +176,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | - |
+| [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | RecreateStrategy: Destroy all instances, deploy all new pods (downtime) |
 
 ### Monitoring
 
