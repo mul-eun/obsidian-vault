@@ -37,8 +37,9 @@ flowchart LR
     N3["Workloads"]
     N4["Services"]
     N5["kubectl"]
-    N6["Monitorng"]
-    N7["Scheduling"]
+    N6["Lifecycle Management"]
+    N7["Monitoring"]
+    N8["Scheduling"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
@@ -46,6 +47,7 @@ flowchart LR
     N4 --> N5
     N5 --> N6
     N6 --> N7
+    N7 --> N8
 ```
 
 ## Layout
@@ -78,7 +80,9 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   ├── Imperative commands.md
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
-│   ├── Monitorng/
+│   ├── Lifecycle Management/
+│   │   └── Rolling updates & rollbacks.md
+│   ├── Monitoring/
 │   │   ├── Application Logs.md
 │   │   └── Cluster Components.md
 │   ├── Scheduling/
@@ -99,7 +103,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-9 directories, 36 files
+10 directories, 37 files
 ```
 
 ## Index
@@ -166,14 +170,22 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Imperative commands (exam tips)](K8s/Core%20concepts/04%20kubectl/Imperative%20commands.md) | Day to day → mostly declarative (YAML files, see Imperative vs Declarative) |
 | [Imperative vs Declarative](K8s/Core%20concepts/04%20kubectl/Imperative%20vs%20Declarative.md) | In IaC (and in k8s), two ways to get to the same result |
 
-### Monitorng
+### Lifecycle Management
 
-`K8s/Monitorng/`
+`K8s/Lifecycle Management/`
 
 | Note | Summary |
 |---|---|
-| [Application Logs](K8s/Monitorng/Application%20Logs.md) | - |
-| [Cluster Components](K8s/Monitorng/Cluster%20Components.md) | - |
+| [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | - |
+
+### Monitoring
+
+`K8s/Monitoring/`
+
+| Note | Summary |
+|---|---|
+| [Application Logs](K8s/Monitoring/Application%20Logs.md) | - |
+| [Cluster Components](K8s/Monitoring/Cluster%20Components.md) | - |
 
 ### Scheduling
 
