@@ -10,6 +10,9 @@ description: Several containers in one pod, and which one starts first
 Documentation: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
 Lab: https://uklabs.kodekloud.com/topic/practice-test-multi-container-pods-2/
 ---
+https://kubernetes.io/docs/concepts/workloads/pods/init-containers/
+https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+
 # 👥 Multi Container Pods
 
 - several containers in one [[pod]]: same node, created and deleted together
