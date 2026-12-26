@@ -84,6 +84,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── Commands and Arguments in Docker.md
 │   │   ├── Commands and Arguments in K8s.md
 │   │   ├── Configuring Applications.md
+│   │   ├── environment variables.md
 │   │   └── Rolling updates & rollbacks.md
 │   ├── Monitoring/
 │   │   ├── Application Logs.md
@@ -106,7 +107,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-10 directories, 40 files
+10 directories, 41 files
 ```
 
 ## Index
@@ -182,6 +183,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Commands and Arguments in Docker](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20Docker.md) | - |
 | [Commands and Arguments in K8s](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20K8s.md) | - |
 | [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | - |
+| [environment variables](K8s/Lifecycle%20Management/environment%20variables.md) | - |
 | [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | RecreateStrategy: Destroy all instances, deploy all new pods (downtime) |
 
 ### Monitoring
