@@ -81,6 +81,7 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   │   └── Imperative vs Declarative.md
 │   │   └── 00 Start here.md
 │   ├── Lifecycle Management/
+│   │   ├── Autoscaling.md
 │   │   ├── Commands and Arguments in Docker.md
 │   │   ├── Commands and Arguments in K8s.md
 │   │   ├── ConfigMaps.md
@@ -110,7 +111,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-10 directories, 44 files
+10 directories, 45 files
 ```
 
 ## Index
@@ -183,6 +184,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
+| [Autoscaling](K8s/Lifecycle%20Management/Autoscaling.md) | - |
 | [Commands and Arguments in Docker](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20Docker.md) | What a container runs, and what can be overridden at docker run |
 | [Commands and Arguments in K8s](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20K8s.md) | Override the image's ENTRYPOINT and CMD from the pod spec |
 | [ConfigMaps](K8s/Lifecycle%20Management/ConfigMaps.md) | Config kept outside the image, used as env vars or files |
