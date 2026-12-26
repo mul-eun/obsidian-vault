@@ -1,31 +1,23 @@
 ---
-aliases:
-  - node affinity
-  - nodeAffinity
-  - anti-affinity
 tags:
   - k8s
   - scheduling
   - affinity
   - anti-affinity
+aliases:
+  - node affinity
+  - nodeAffinity
+  - anti-affinity
 description: Place pods on nodes with expressions (In, NotIn, Exists), required or preferred
 Documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity
 Lab: https://app.kodekloud.com/learn/course/udemy-labs-certified-kubernetes-administrator-with-practice-tests/module/8e4261a6-bac4-4dfe-82c5-0a1bb8c527da/lesson/82f88613-8cc6-458d-8e29-e55154890fc7?utm_source=udemy&utm_medium=referral&utm_campaign=kubernetes
 ---
-# Affinity and anti-affinity
+# 🧲 Affinity and anti-affinity
 
-## Why we need it
+- same goal as [[Node Selectors]], but with **expressions**: "Large **or** Medium", "**not** Small"
+- can be a hard rule or just a preference
 
-- [[Node Selectors]] only do an **exact label match**
-- can't express things like
-	- place on a **Large OR Medium** node
-	- place on any node that is **NOT Small**
-- node affinity → same goal (pod on particular nodes), but with **expressions**
-
-## How and where to define it
-
-- **node** → labeled beforehand, same as for node selectors (see [[Labels and Selectors]])
-- **pod** → `spec.affinity.nodeAffinity`
+## YAML
 
 ```yaml
 apiVersion: v1
@@ -41,60 +33,61 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
-              - key: size
+              - key: size           # label on the node
                 operator: In
                 values:
                   - Large
                   - Medium
 ```
 
-### Operators
+## How it works
 
-| Operator | Means | Example |
+| Operator | Matches when the label | `values` |
 |---|---|---|
-| `In` | label value is one of the list | `size` in `Large`, `Medium` |
-| `NotIn` | label value is none of the list | `size` not in `Small` |
-| `Exists` | label key is present, any value | node has a `size` label |
+| `In` | is one of the list | yes |
+| `NotIn` | is none of the list, or is missing | yes |
+| `Exists` | is there, any value | no |
+| `DoesNotExist` | is not there | no |
 
-- `Exists` takes **no `values`**
+- several `matchExpressions` → **all** must match
+- several `nodeSelectorTerms` → **one** is enough
+
+Read the long names in two halves:
+
+| Type | No matching node (**scheduling**) | Label changes later (**execution**) |
+|---|---|---|
+| `requiredDuringSchedulingIgnoredDuringExecution` | pod stays `Pending` | pod keeps running |
+| `preferredDuringSchedulingIgnoredDuringExecution` | pod goes to any other node | pod keeps running |
+
+- `preferred...` has a different shape: a list with `weight` (1–100) and `preference`
 
 ```yaml
-- key: size
-  operator: NotIn
-  values:
-    - Small
+preferredDuringSchedulingIgnoredDuringExecution:
+  - weight: 50
+    preference:
+      matchExpressions:
+        - key: size
+          operator: NotIn
+          values:
+            - Small
 ```
 
-```yaml
-- key: size
-  operator: Exists
+- `podAffinity` / `podAntiAffinity` → same idea, but looks at the labels of **pods already running**, e.g. keep two replicas off the same node
+
+## Commands
+
+```bash
+k get nodes --show-labels
+k explain pod.spec.affinity.nodeAffinity --recursive    # field names, handy in the exam
+k describe pod <name>                                   # Events: why it is Pending
 ```
 
-### Types
-
-- name = what happens **during scheduling** + what happens **during execution**
-	- **DuringScheduling** → the pod does not exist yet, it is being created for the first time
-	- **DuringExecution** → the pod is already running and something changes in the environment
-		- e.g. an admin removes the label from the node
-
-| Type | During scheduling | During execution |
-|---|---|---|
-| `requiredDuringSchedulingIgnoredDuringExecution` | **required**: no matching node → pod is not scheduled | ignored: pod keeps running |
-| `preferredDuringSchedulingIgnoredDuringExecution` | **preferred**: tries a matching node, else places it anywhere | ignored: pod keeps running |
-| `requiredDuringSchedulingRequiredDuringExecution` *(planned)* | required | **required**: pod is evicted if the label goes away |
-
-> [!tip] Reading the names
-> Split them in two: `required|preferred` **DuringScheduling** + `Ignored|Required` **DuringExecution**.
-
-## Limitations
+## Watch out
 
 > [!warning] Affinity attracts, it does not repel
-> - affinity makes **this** pod go to the chosen nodes
-> - it does **not** stop **other** pods from landing on those nodes
-> - to reserve nodes for certain pods → combine with [[Taints and tolerations]]
+> It sends **this** pod to a node, but doesn't keep **other** pods away. To reserve a node, add [[Taints and tolerations|a taint]] too.
 
-- long and verbose compared to a node selector
-	- for a single exact match, a [[Node Selectors|nodeSelector]] is simpler
+- one exact match → a [[Node Selectors|nodeSelector]] is shorter
 
 ## Check yourself
 
@@ -102,10 +95,7 @@ spec:
 > Node affinity with `operator: NotIn` and `values: [Small]`.
 
 > [!question]- What does "IgnoredDuringExecution" mean?
-> Once the pod is running, later label changes on the node don't affect it.
+> Once the pod runs, label changes on the node don't affect it.
 
-> [!question]- Required vs preferred during scheduling: what happens if no node matches?
-> Required: the pod is not scheduled (stays Pending). Preferred: it is placed on any available node.
-
-> [!question]- Does node affinity keep other pods off a node?
-> No. Combine it with [[Taints and tolerations]] for that.
+> [!question]- Required or preferred: what happens if no node matches?
+> Required: the pod stays `Pending`. Preferred: it goes to any available node.

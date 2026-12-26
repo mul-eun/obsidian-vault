@@ -181,12 +181,12 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Commands and Arguments in Docker](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20Docker.md) | - |
-| [Commands and Arguments in K8s](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20K8s.md) | - |
-| [ConfigMaps](K8s/Lifecycle%20Management/ConfigMaps.md) | - |
-| [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | - |
-| [environment variables](K8s/Lifecycle%20Management/environment%20variables.md) | - |
-| [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | RecreateStrategy: Destroy all instances, deploy all new pods (downtime) |
+| [Commands and Arguments in Docker](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20Docker.md) | What a container runs, and what can be overridden at docker run |
+| [Commands and Arguments in K8s](K8s/Lifecycle%20Management/Commands%20and%20Arguments%20in%20K8s.md) | Override the image's ENTRYPOINT and CMD from the pod spec |
+| [ConfigMaps](K8s/Lifecycle%20Management/ConfigMaps.md) | Config kept outside the image, used as env vars or files |
+| [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | Which note to open for commands, variables and config files |
+| [Environment variables](K8s/Lifecycle%20Management/environment%20variables.md) | Set variables in a container, typed in or taken from another object |
+| [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | How a Deployment replaces its pods, and how to go back |
 
 ### Monitoring
 
@@ -194,8 +194,8 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Application Logs](K8s/Monitoring/Application%20Logs.md) | - |
-| [Cluster Components](K8s/Monitoring/Cluster%20Components.md) | - |
+| [Application Logs](K8s/Monitoring/Application%20Logs.md) | Read what a container prints |
+| [Monitoring cluster components](K8s/Monitoring/Cluster%20Components.md) | CPU and memory use of nodes and pods with Metrics Server |
 
 ### Scheduling
 
@@ -203,18 +203,18 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Admission Controller](K8s/Scheduling/Admission%20Controller.md) | - |
+| [Admission Controller](K8s/Scheduling/Admission%20Controller.md) | Check or change a request before it is stored |
 | [Affinity and anti-affinity](K8s/Scheduling/Affinity%20and%20anti-affinity.md) | Place pods on nodes with expressions (In, NotIn, Exists), required or preferred |
-| [Basics](K8s/Scheduling/Basics.md) | `nodeName`, manual scheduling, pending pods |
-| [Custom Schedulers](K8s/Scheduling/Custom%20Schedulers.md) | - |
-| [DaemonSets](K8s/Scheduling/DaemonSets.md) | Cluster storage |
-| [Labels and Selectors](K8s/Scheduling/Labels%20and%20Selectors.md) | Tagging and finding objects |
+| [Manual scheduling](K8s/Scheduling/Basics.md) | Put a pod on a node yourself, without the scheduler |
+| [Custom Schedulers](K8s/Scheduling/Custom%20Schedulers.md) | Run a second scheduler and choose it per pod |
+| [DaemonSets](K8s/Scheduling/DaemonSets.md) | One copy of a pod on every node |
+| [Labels and Selectors](K8s/Scheduling/Labels%20and%20Selectors.md) | Tag objects with key-value pairs, then find them by those tags |
 | [Node Selectors](K8s/Scheduling/Node%20Selectors.md) | Pin pods to nodes with matching labels |
-| [Priority](K8s/Scheduling/Priority.md) | - |
+| [Priority](K8s/Scheduling/Priority.md) | Which pods go first when the cluster is full |
 | [Resource requirements](K8s/Scheduling/Resource%20requirements.md) | CPU and memory requests and limits per container |
-| [Scheduler Profiles](K8s/Scheduling/Scheduler%20Profiles.md) | - |
-| [Static Pods](K8s/Scheduling/Static%20Pods.md) | - |
-| [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keeping pods off nodes |
+| [Scheduler Profiles](K8s/Scheduling/Scheduler%20Profiles.md) | Change how the scheduler decides, by turning plugins on and off |
+| [Static Pods](K8s/Scheduling/Static%20Pods.md) | Pods the kubelet runs from files, without the control plane |
+| [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keep pods off a node unless they tolerate its taint |
 
 ### Tools
 

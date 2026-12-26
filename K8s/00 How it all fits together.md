@@ -168,12 +168,6 @@ sequenceDiagram
     API->>E: store status
 ```
 
-## Still to flesh out
-
-- [[Basics]] → manual scheduling, no frontmatter or structure yet
-- [[DaemonSets]], [[Static Pods]], [[Priority]], [[Custom Schedulers]] → short drafts
-- [[Labels and Selectors]], [[Taints and tolerations]] → partly structured
-
 ## Check yourself
 
 > [!question]- You run `k apply -f deployment.yaml`. Which components touch it before a container starts?
