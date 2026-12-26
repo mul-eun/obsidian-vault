@@ -42,7 +42,7 @@ spec:
 |---|---|
 | the pod spec | `value` |
 | a [[ConfigMaps\|ConfigMap]] | `valueFrom.configMapKeyRef` |
-| a Secret | `valueFrom.secretKeyRef` |
+| a [[Secrets\|Secret]] | `valueFrom.secretKeyRef` |
 | the pod itself (name, IP, node) | `valueFrom.fieldRef`, e.g. `fieldPath: status.podIP` |
 
 - all keys of a ConfigMap or Secret at once → `envFrom`

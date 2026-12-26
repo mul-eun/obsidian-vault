@@ -84,7 +84,7 @@ k rollout restart deploy/<name>                         # pick up changed env va
 ## Watch out
 
 > [!warning] Not for secrets
-> Values are plain text. Passwords, tokens and keys go in a `Secret`.
+> Values are plain text. Passwords, tokens and keys go in a [[Secrets|Secret]].
 
 | Pod status | Cause |
 |---|---|
@@ -105,4 +105,4 @@ k rollout restart deploy/<name>                         # pick up changed env va
 > [!question]- Can a pod in `dev` use a ConfigMap from `default`?
 > No, only from its own namespace.
 
-See also: [[environment variables]] · [[Configuring Applications]]
+See also: [[Secrets]] · [[environment variables]] · [[Configuring Applications]]

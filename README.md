@@ -86,7 +86,8 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── ConfigMaps.md
 │   │   ├── Configuring Applications.md
 │   │   ├── environment variables.md
-│   │   └── Rolling updates & rollbacks.md
+│   │   ├── Rolling updates & rollbacks.md
+│   │   └── Secrets.md
 │   ├── Monitoring/
 │   │   ├── Application Logs.md
 │   │   └── Cluster Components.md
@@ -108,7 +109,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-10 directories, 42 files
+10 directories, 43 files
 ```
 
 ## Index
@@ -187,6 +188,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | Which note to open for commands, variables and config files |
 | [Environment variables](K8s/Lifecycle%20Management/environment%20variables.md) | Set variables in a container, typed in or taken from another object |
 | [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | How a Deployment replaces its pods, and how to go back |
+| [Secrets](K8s/Lifecycle%20Management/Secrets.md) | Passwords, tokens and keys kept outside the image and the pod spec |
 
 ### Monitoring
 

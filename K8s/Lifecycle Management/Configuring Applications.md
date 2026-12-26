@@ -19,7 +19,7 @@ Lab:
 | what process runs | `command`, `args` | [[Commands and Arguments in K8s]] |
 | a few variables | `env` | [[environment variables]] |
 | variables or files shared by several pods | `envFrom`, `volumeMounts` | [[ConfigMaps]] |
-| passwords, tokens, keys | same fields, from a `Secret` | [[environment variables#How it works\|secretKeyRef]] |
+| passwords, tokens, keys | same fields, from a Secret | [[Secrets]] |
 
 - where the image's defaults come from → [[Commands and Arguments in Docker]]
 - how a change reaches running pods → [[Rolling updates & rollbacks]]
