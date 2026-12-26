@@ -188,7 +188,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [ConfigMaps](K8s/Lifecycle%20Management/ConfigMaps.md) | Config kept outside the image, used as env vars or files |
 | [Configuring Applications](K8s/Lifecycle%20Management/Configuring%20Applications.md) | Which note to open for commands, variables and config files |
 | [Environment variables](K8s/Lifecycle%20Management/environment%20variables.md) | Set variables in a container, typed in or taken from another object |
-| [Multi Container Pods](K8s/Lifecycle%20Management/Multi%20Container%20Pods.md) | Co-located containers |
+| [Multi Container Pods](K8s/Lifecycle%20Management/Multi%20Container%20Pods.md) | Several containers in one pod, and which one starts first |
 | [Rolling updates & rollbacks](K8s/Lifecycle%20Management/Rolling%20updates%20%26%20rollbacks.md) | How a Deployment replaces its pods, and how to go back |
 | [Secrets](K8s/Lifecycle%20Management/Secrets.md) | Passwords, tokens and keys kept outside the image and the pod spec |
 

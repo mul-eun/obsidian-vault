@@ -37,7 +37,7 @@ flowchart TB
 - usually 1 pod = 1 container (1:1)
 - a pod **can** have many containers
 	- not the same container though
-	- extras = helpers (**sidecars**), e.g. a log shipper next to a web server
+	- extras = helpers (**[[Multi Container Pods|sidecars]]**), e.g. a log shipper next to a web server
 - containers in the same pod
 	- share the network → reach each other on `localhost`
 	- share storage
