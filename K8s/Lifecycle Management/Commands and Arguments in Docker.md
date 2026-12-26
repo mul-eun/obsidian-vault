@@ -11,5 +11,6 @@ Only lives as long as the process is alive.
 
 If process exists/crashes, the container exits.
 
+remember: entrypoint and cmd
 
 
