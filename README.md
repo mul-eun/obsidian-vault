@@ -32,14 +32,15 @@ Plain Markdown, written in [Obsidian](https://obsidian.md). Readable on GitHub; 
 ```mermaid
 flowchart LR
     N0["K8s"]
-    N1["Core concepts"]
-    N2["Architecture"]
-    N3["Workloads"]
-    N4["Services"]
-    N5["kubectl"]
-    N6["Lifecycle Management"]
-    N7["Monitoring"]
-    N8["Scheduling"]
+    N1["Cluster Maintenance"]
+    N2["Core concepts"]
+    N3["Architecture"]
+    N4["Workloads"]
+    N5["Services"]
+    N6["kubectl"]
+    N7["Lifecycle Management"]
+    N8["Monitoring"]
+    N9["Scheduling"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
@@ -48,6 +49,7 @@ flowchart LR
     N5 --> N6
     N6 --> N7
     N7 --> N8
+    N8 --> N9
 ```
 
 ## Layout
@@ -56,6 +58,8 @@ flowchart LR
 $ tree --dirsfirst -P '*.md' --prune
 .
 ├── K8s/
+│   ├── Cluster Maintenance/
+│   │   └── Cluster Upgrade.md
 │   ├── Core concepts/
 │   │   ├── 01 Architecture/
 │   │   │   ├── Docker vs containerd.md
@@ -111,7 +115,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-10 directories, 45 files
+11 directories, 46 files
 ```
 
 ## Index
@@ -123,6 +127,14 @@ $ tree --dirsfirst -P '*.md' --prune
 | Note | Summary |
 |---|---|
 | [How it all fits together](K8s/00%20How%20it%20all%20fits%20together.md) | How every note connects, from kubectl to a running pod |
+
+### Cluster Maintenance
+
+`K8s/Cluster Maintenance/`
+
+| Note | Summary |
+|---|---|
+| [Cluster Upgrade](K8s/Cluster%20Maintenance/Cluster%20Upgrade.md) | - |
 
 ### Core concepts
 
