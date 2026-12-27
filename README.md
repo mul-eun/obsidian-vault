@@ -208,7 +208,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
-| [Backup and Restore](K8s/Cluster%20Maintenance/Backup%20and%20Restore.md) | - |
+| [Backup and Restore](K8s/Cluster%20Maintenance/Backup%20and%20Restore.md) | `--endpoints` points to the etcd server (default: localhost:2379) |
 | [Cluster Upgrade](K8s/Cluster%20Maintenance/Cluster%20Upgrade.md) | - |
 
 ### Core concepts
