@@ -41,6 +41,24 @@ flowchart LR
     N7["Lifecycle Management"]
     N8["Monitoring"]
     N9["Scheduling"]
+    N10["Private"]
+    N11["01-default-admin"]
+    N12["02-fake-organisations"]
+    N13["03-restricted-files-public"]
+    N14["04-editor-becomes-admin"]
+    N15["05-poisoned-email-link"]
+    N16["06-outdated-packages"]
+    N17["07-reusable-password-link"]
+    N18["08-expired-account-access"]
+    N19["09-portal-ignores-access-level"]
+    N20["10-html-upload"]
+    N21["11-no-form-limits"]
+    N22["12-no-two-step-login"]
+    N23["13-email-change-no-password"]
+    N24["14-no-quick-exit"]
+    N25["15-third-party-image"]
+    N26["16-security-headers"]
+    N27["17-consultations-plaintext"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
@@ -50,6 +68,24 @@ flowchart LR
     N6 --> N7
     N7 --> N8
     N8 --> N9
+    N9 --> N10
+    N10 --> N11
+    N11 --> N12
+    N12 --> N13
+    N13 --> N14
+    N14 --> N15
+    N15 --> N16
+    N16 --> N17
+    N17 --> N18
+    N18 --> N19
+    N19 --> N20
+    N20 --> N21
+    N21 --> N22
+    N22 --> N23
+    N23 --> N24
+    N24 --> N25
+    N25 --> N26
+    N26 --> N27
 ```
 
 ## Layout
@@ -59,6 +95,7 @@ $ tree --dirsfirst -P '*.md' --prune
 .
 ├── K8s/
 │   ├── Cluster Maintenance/
+│   │   ├── Backup and Restore.md
 │   │   └── Cluster Upgrade.md
 │   ├── Core concepts/
 │   │   ├── 01 Architecture/
@@ -111,11 +148,48 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── Static Pods.md
 │   │   └── Taints and tolerations.md
 │   └── 00 How it all fits together.md
+├── Private/
+│   ├── CPC/
+│   │   ├── 01-default-admin/
+│   │   │   └── 01-default-admin.md
+│   │   ├── 02-fake-organisations/
+│   │   │   └── 02-fake-organisations.md
+│   │   ├── 03-restricted-files-public/
+│   │   │   └── 03-restricted-files-public.md
+│   │   ├── 04-editor-becomes-admin/
+│   │   │   └── 04-editor-becomes-admin.md
+│   │   ├── 05-poisoned-email-link/
+│   │   │   └── 05-poisoned-email-link.md
+│   │   ├── 06-outdated-packages/
+│   │   │   └── 06-outdated-packages.md
+│   │   ├── 07-reusable-password-link/
+│   │   │   └── 07-reusable-password-link.md
+│   │   ├── 08-expired-account-access/
+│   │   │   └── 08-expired-account-access.md
+│   │   ├── 09-portal-ignores-access-level/
+│   │   │   └── 09-portal-ignores-access-level.md
+│   │   ├── 10-html-upload/
+│   │   │   └── 10-html-upload.md
+│   │   ├── 11-no-form-limits/
+│   │   │   └── 11-no-form-limits.md
+│   │   ├── 12-no-two-step-login/
+│   │   │   └── 12-no-two-step-login.md
+│   │   ├── 13-email-change-no-password/
+│   │   │   └── 13-email-change-no-password.md
+│   │   ├── 14-no-quick-exit/
+│   │   │   └── 14-no-quick-exit.md
+│   │   ├── 15-third-party-image/
+│   │   │   └── 15-third-party-image.md
+│   │   ├── 16-security-headers/
+│   │   │   └── 16-security-headers.md
+│   │   └── 17-consultations-plaintext/
+│   │       └── 17-consultations-plaintext.md
+│   └── CPC security fixes.md
 └── Tools/
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-11 directories, 46 files
+30 directories, 65 files
 ```
 
 ## Index
@@ -134,6 +208,7 @@ $ tree --dirsfirst -P '*.md' --prune
 
 | Note | Summary |
 |---|---|
+| [Backup and Restore](K8s/Cluster%20Maintenance/Backup%20and%20Restore.md) | - |
 | [Cluster Upgrade](K8s/Cluster%20Maintenance/Cluster%20Upgrade.md) | - |
 
 ### Core concepts
@@ -233,6 +308,150 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Scheduler Profiles](K8s/Scheduling/Scheduler%20Profiles.md) | Change how the scheduler decides, by turning plugins on and off |
 | [Static Pods](K8s/Scheduling/Static%20Pods.md) | Pods the kubelet runs from files, without the control plane |
 | [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keep pods off a node unless they tolerate its taint |
+
+### Private
+
+`Private/`
+
+| Note | Summary |
+|---|---|
+| [CPC: how to debug and fix the security issues](Private/CPC%20security%20fixes.md) | All 17 issues were reproduced before the fix and rechecked after it. |
+
+### 01-default-admin
+
+`Private/CPC/01-default-admin/`
+
+| Note | Summary |
+|---|---|
+| [01. Default admin with a public password](Private/CPC/01-default-admin/01-default-admin.md) | `database/migrations/2026_08_19_225850_seed_application_data.php:14` |
+
+### 02-fake-organisations
+
+`Private/CPC/02-fake-organisations/`
+
+| Note | Summary |
+|---|---|
+| [02. Invented crisis centres shown as real](Private/CPC/02-fake-organisations/02-fake-organisations.md) | `database/seeders/OrganizationSeeder.php:60` |
+
+### 03-restricted-files-public
+
+`Private/CPC/03-restricted-files-public/`
+
+| Note | Summary |
+|---|---|
+| [03. Police/NGO-only files are public](Private/CPC/03-restricted-files-public/03-restricted-files-public.md) | `app/Models/Resource.php:164` |
+
+### 04-editor-becomes-admin
+
+`Private/CPC/04-editor-becomes-admin/`
+
+| Note | Summary |
+|---|---|
+| [04. Editors can make themselves admin](Private/CPC/04-editor-becomes-admin/04-editor-becomes-admin.md) | `app/Filament/Resources/Users/UserResource.php (no access check)` |
+
+### 05-poisoned-email-link
+
+`Private/CPC/05-poisoned-email-link/`
+
+| Note | Summary |
+|---|---|
+| [05. Admin emails can carry a fake link](Private/CPC/05-poisoned-email-link/05-poisoned-email-link.md) | `bootstrap/app.php:17` |
+
+### 06-outdated-packages
+
+`Private/CPC/06-outdated-packages/`
+
+| Note | Summary |
+|---|---|
+| [06. Outdated packages](Private/CPC/06-outdated-packages/06-outdated-packages.md) | `composer.lock` |
+
+### 07-reusable-password-link
+
+`Private/CPC/07-reusable-password-link/`
+
+| Note | Summary |
+|---|---|
+| [07. Password link works more than once](Private/CPC/07-reusable-password-link/07-reusable-password-link.md) | `app/Notifications/AccountApproved.php:24` |
+
+### 08-expired-account-access
+
+`Private/CPC/08-expired-account-access/`
+
+| Note | Summary |
+|---|---|
+| [08. Expired accounts keep access](Private/CPC/08-expired-account-access/08-expired-account-access.md) | `app/Models/User.php:112` |
+
+### 09-portal-ignores-access-level
+
+`Private/CPC/09-portal-ignores-access-level/`
+
+| Note | Summary |
+|---|---|
+| [09. Portal ignores "MAI only"](Private/CPC/09-portal-ignores-access-level/09-portal-ignores-access-level.md) | `resources/views/pages/portal-resources.blade.php:19` |
+
+### 10-html-upload
+
+`Private/CPC/10-html-upload/`
+
+| Note | Summary |
+|---|---|
+| [10. Editors can upload web pages](Private/CPC/10-html-upload/10-html-upload.md) | `app/Filament/Support/LimitedFileUpload.php:12` |
+
+### 11-no-form-limits
+
+`Private/CPC/11-no-form-limits/`
+
+| Note | Summary |
+|---|---|
+| [11. Public forms have no limits](Private/CPC/11-no-form-limits/11-no-form-limits.md) | `app/Actions/Fortify/CreateNewUser.php:25` |
+
+### 12-no-two-step-login
+
+`Private/CPC/12-no-two-step-login/`
+
+| Note | Summary |
+|---|---|
+| [12. No two-step login for staff](Private/CPC/12-no-two-step-login/12-no-two-step-login.md) | `app/Providers/Filament/AdminPanelProvider.php:31` |
+
+### 13-email-change-no-password
+
+`Private/CPC/13-email-change-no-password/`
+
+| Note | Summary |
+|---|---|
+| [13. Email can be changed without a password](Private/CPC/13-email-change-no-password/13-email-change-no-password.md) | `resources/views/pages/account.blade.php:28` |
+
+### 14-no-quick-exit
+
+`Private/CPC/14-no-quick-exit/`
+
+| Note | Summary |
+|---|---|
+| [14. No quick exit button](Private/CPC/14-no-quick-exit/14-no-quick-exit.md) | `resources/views/layouts/app.blade.php:34` |
+
+### 15-third-party-image
+
+`Private/CPC/15-third-party-image/`
+
+| Note | Summary |
+|---|---|
+| [15. Homepage photo tells Unsplash who visits](Private/CPC/15-third-party-image/15-third-party-image.md) | `resources/views/pages/home.blade.php:46` |
+
+### 16-security-headers
+
+`Private/CPC/16-security-headers/`
+
+| Note | Summary |
+|---|---|
+| [16. No security headers](Private/CPC/16-security-headers/16-security-headers.md) | `bootstrap/app.php (no header middleware)` |
+
+### 17-consultations-plaintext
+
+`Private/CPC/17-consultations-plaintext/`
+
+| Note | Summary |
+|---|---|
+| [17. Consultation text is not encrypted](Private/CPC/17-consultations-plaintext/17-consultations-plaintext.md) | `app/Models/Consultation.php:28` |
 
 ### Tools
 
