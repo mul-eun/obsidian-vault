@@ -41,24 +41,25 @@ flowchart LR
     N7["Lifecycle Management"]
     N8["Monitoring"]
     N9["Scheduling"]
-    N10["Private"]
-    N11["01-default-admin"]
-    N12["02-fake-organisations"]
-    N13["03-restricted-files-public"]
-    N14["04-editor-becomes-admin"]
-    N15["05-poisoned-email-link"]
-    N16["06-outdated-packages"]
-    N17["07-reusable-password-link"]
-    N18["08-expired-account-access"]
-    N19["09-portal-ignores-access-level"]
-    N20["10-html-upload"]
-    N21["11-no-form-limits"]
-    N22["12-no-two-step-login"]
-    N23["13-email-change-no-password"]
-    N24["14-no-quick-exit"]
-    N25["15-third-party-image"]
-    N26["16-security-headers"]
-    N27["17-consultations-plaintext"]
+    N10["Security"]
+    N11["Private"]
+    N12["01-default-admin"]
+    N13["02-fake-organisations"]
+    N14["03-restricted-files-public"]
+    N15["04-editor-becomes-admin"]
+    N16["05-poisoned-email-link"]
+    N17["06-outdated-packages"]
+    N18["07-reusable-password-link"]
+    N19["08-expired-account-access"]
+    N20["09-portal-ignores-access-level"]
+    N21["10-html-upload"]
+    N22["11-no-form-limits"]
+    N23["12-no-two-step-login"]
+    N24["13-email-change-no-password"]
+    N25["14-no-quick-exit"]
+    N26["15-third-party-image"]
+    N27["16-security-headers"]
+    N28["17-consultations-plaintext"]
     N0 --> N1
     N1 --> N2
     N2 --> N3
@@ -86,6 +87,7 @@ flowchart LR
     N24 --> N25
     N25 --> N26
     N26 --> N27
+    N27 --> N28
 ```
 
 ## Layout
@@ -147,6 +149,10 @@ $ tree --dirsfirst -P '*.md' --prune
 │   │   ├── Scheduler Profiles.md
 │   │   ├── Static Pods.md
 │   │   └── Taints and tolerations.md
+│   ├── Security/
+│   │   ├── 01 README.md
+│   │   ├── 02 Security Primitives.md
+│   │   └── 03 Authentication.md
 │   └── 00 How it all fits together.md
 ├── Private/
 │   ├── CPC/
@@ -189,7 +195,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-30 directories, 65 files
+31 directories, 68 files
 ```
 
 ## Index
@@ -308,6 +314,16 @@ $ tree --dirsfirst -P '*.md' --prune
 | [Scheduler Profiles](K8s/Scheduling/Scheduler%20Profiles.md) | Change how the scheduler decides, by turning plugins on and off |
 | [Static Pods](K8s/Scheduling/Static%20Pods.md) | Pods the kubelet runs from files, without the control plane |
 | [Taints and tolerations](K8s/Scheduling/Taints%20and%20tolerations.md) | Keep pods off a node unless they tolerate its taint |
+
+### Security
+
+`K8s/Security/`
+
+| Note | Summary |
+|---|---|
+| [01 README](K8s/Security/01%20README.md) | - |
+| [02 Security Primitives](K8s/Security/02%20Security%20Primitives.md) | - |
+| [03 Authentication](K8s/Security/03%20Authentication.md) | Admin |
 
 ### Private
 
