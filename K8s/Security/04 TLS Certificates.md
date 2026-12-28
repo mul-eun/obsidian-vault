@@ -33,3 +33,9 @@ The CA **Validate Information** and then **Sign and Send Certificate** back.
 The CA have a set of **(public, private)** KP. 
 Public keys are in the browser by default (e.g.), help us check the CA Certificate.
 
+
+### TLS In K8s
+Who needs keys?
+* kube-apiserver **(apiserver.crt, apiserver.key)**
+* etcd server (**etcd-x-server.crt, etcd-x-server.key**)
+* kubelet server
