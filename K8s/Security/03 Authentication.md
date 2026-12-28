@@ -20,7 +20,7 @@ All access is managed by the [[kube-apiserver]].
 2. Certificates
 3. Identity Services (LDAP, Kerberos)
 
-#### Static Token File
+#### Static Token File (Not Recommended)
 ```bash
 user-token-details.csv
 ---

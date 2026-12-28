@@ -1,0 +1,22 @@
+---
+tags:
+  - security
+---
+### Basics
+
+Some documentation:
+* https://en.wikipedia.org/wiki/Transport_Layer_Security
+* https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/?utm_source=chatgpt.com
+
+#### Certificates
+TLS Certificate make sure both identities are who they say they are and that connection is encrypted.
+
+**Symmetric Encryption** - uses the same key to Encrypt/Decrypt there is a risk for someone also taking the key
+**Asymmetric Encryption** - uses a pair of keys *(private, public)*; public encrypts; private decrypts
+
+```bash
+> ssh-keygen
+id_rsa id_rsa.pub
+
+cat ~/.ssh/authorized_keys <--- pub key(s)
+```

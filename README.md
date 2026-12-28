@@ -152,7 +152,8 @@ $ tree --dirsfirst -P '*.md' --prune
 │   ├── Security/
 │   │   ├── 01 README.md
 │   │   ├── 02 Security Primitives.md
-│   │   └── 03 Authentication.md
+│   │   ├── 03 Authentication.md
+│   │   └── 04 TLS Certificates.md
 │   └── 00 How it all fits together.md
 ├── Private/
 │   ├── CPC/
@@ -195,7 +196,7 @@ $ tree --dirsfirst -P '*.md' --prune
     ├── k8s cheatsheet.md
     └── Vim cheatsheet.md
 
-31 directories, 68 files
+31 directories, 69 files
 ```
 
 ## Index
@@ -324,6 +325,7 @@ $ tree --dirsfirst -P '*.md' --prune
 | [01 README](K8s/Security/01%20README.md) | - |
 | [02 Security Primitives](K8s/Security/02%20Security%20Primitives.md) | - |
 | [03 Authentication](K8s/Security/03%20Authentication.md) | Admin |
+| [04 TLS Certificates](K8s/Security/04%20TLS%20Certificates.md) | Https://en.wikipedia.org/wiki/Transport_Layer_Security |
 
 ### Private
 
