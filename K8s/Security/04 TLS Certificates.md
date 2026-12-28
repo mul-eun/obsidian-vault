@@ -53,3 +53,4 @@ We need a CA with its own keys (**ca.crt, ca.key**).
 * cfssl
 
 We're using OPENSSL. For the k8s CA we self-sign.
+https://github.com/mmumshad/kubernetes-the-hard-way/tree/master/tools
