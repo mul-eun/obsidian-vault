@@ -39,3 +39,17 @@ Who needs keys?
 * kube-apiserver **(apiserver.crt, apiserver.key)**
 * etcd server (**etcd-x-server.crt, etcd-x-server.key**)
 * kubelet server
+
+Us the user have the (**admin.crt, admin.key**), and the kube-scheduler has it's own client pair of keys (**scheduler.crt, scheduler.key**).
+Another client is the kube controller-manager that needs (**controller-manager.crt, controller-manager.key**), so does the kube-proxy (**kube-proxy.crt, kube-proxy.key**)
+
+We have client certs to connect to kube-apiserver and server certificates that authenticate kube-apiserver to the other services.
+
+We need a CA with its own keys (**ca.crt, ca.key**).
+
+#### Generating certificates
+* easyrsa
+* openssl
+* cfssl
+
+We're using OPENSSL. For the k8s CA we self-sign.
